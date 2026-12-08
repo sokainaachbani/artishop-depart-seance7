@@ -4,7 +4,7 @@
 const fraisParVille = require("./data/delivery");
 
 const PROMOS = { RAMADAN20: 0.2, BIENVENUE10: 0.1 };
-
+const SEUIL_LIVRAISON_GRATUITE = 1000;
 // Une quantité est valide si c'est un entier entre 1 et le stock disponible
 function verifierQuantite(quantite, stock) {
   if (!Number.isInteger(quantite) || quantite < 1) {
@@ -34,10 +34,8 @@ function appliquerPromos(montant, codes = []) {
 // Frais de livraison selon la ville, offerts à partir du seuil
 function fraisLivraison(montant, ville) {
   const frais = fraisParVille[ville];
-  if (frais === undefined) {
-    throw new Error("Ville non desservie");
-  }
-  return montant >= 1000 ? 0 : frais;
+  if (frais === undefined) throw new Error("Ville non desservie");
+  return montant >= SEUIL_LIVRAISON_GRATUITE ? 0 : frais;
 }
 
 // Total à payer : sous-total, moins les remises, plus la livraison
