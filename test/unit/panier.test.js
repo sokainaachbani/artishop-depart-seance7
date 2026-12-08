@@ -76,18 +76,20 @@ describe("Panier", () => {
       expect(total).to.equal(1000);
     });
 
-    it("applique RAMADAN20 une seule fois", () => {
-      // Arrange
-      const options = {
-        ville: "Rabat",
-        codes: ["RAMADAN20"]
-      };
 
-      // Act
-      const total = calculerTotal(panier, options);
+it("TC07 - applique RAMADAN20 une seule fois même si le code est répété", () => {
+  // Arrange : 2 tajines à 250 MAD et deux fois le même code promo
+  const options = {
+    ville: "Rabat",
+    codes: ["RAMADAN20", "RAMADAN20"]
+  };
 
-      // Assert : 500 - 20 % + 35 MAD de livraison
-      expect(total).to.equal(435);
-    });
+  // Act
+  const total = calculerTotal(panier, options);
+
+  // Assert : la remise doit être appliquée une seule fois
+  expect(total).to.equal(435);
+});
+
   });
 });
